@@ -70,22 +70,24 @@ Mostly with basic statistical methods and expert judgement. Data from monitoring
 
 ## Results (R²)
 
-> **Note:** These scores come from the earlier version of the notebook, where the validation split was taken from the full dataset, so the test set overlapped with the training data and test scores were optimistic. The split and the baseline R² calculation have since been fixed; re-running the notebook will update the scores (expect somewhat lower test values).
+60 / 20 / 20 train / validation / test split (14,910 / 4,970 / 4,970 rows).
 
 | Model | Train | Validation | Test |
 |---|---|---|---|
-| Linear Regression | 0.709 | 0.703 | 0.706 |
-| Ridge | 0.709 | 0.703 | 0.706 |
-| SGDRegressor | 0.709 | 0.703 | 0.706 |
-| ElasticNet | 0.642 | 0.638 | 0.640 |
-| Lasso | 0.687 | 0.681 | 0.686 |
-| SVR (linear) | 0.685 | 0.683 | 0.685 |
-| Gradient Boosting | 0.838 | 0.829 | 0.840 |
-| Gradient Boosting (tuned) | 0.931 | 0.857 | 0.918 |
-| Decision Tree | 1.000 | 0.737 | 0.949 |
-| **Random Forest** | **0.980** | **0.857** | **0.956** |
+| Linear Regression | 0.709 | 0.705 | 0.706 |
+| Ridge | 0.709 | 0.705 | 0.706 |
+| SGDRegressor | 0.708 | 0.704 | 0.705 |
+| ElasticNet | 0.643 | 0.632 | 0.639 |
+| Lasso | 0.687 | 0.683 | 0.685 |
+| SVR (linear) | 0.686 | 0.685 | 0.686 |
+| Gradient Boosting | 0.837 | 0.830 | 0.832 |
+| Gradient Boosting (tuned with RandomizedSearchCV) | 0.940 | 0.856 | 0.850 |
+| Decision Tree | 1.000 | 0.731 | 0.720 |
+| **Random Forest** | **0.979** | **0.858** | **0.851** |
+| Baseline: always predict the mean | 0.000 | 0.000 | 0.000 |
+| Baseline: random prediction | -2.12 | -2.04 | -2.03 |
 
-Random Forest gives the best overall performance. The decision tree overfits the training data (train R² ≈ 1.00, validation ≈ 0.74). A mean-value baseline scores R² ≈ 0 and a random baseline scores well below zero, so every model clearly learns real structure in the data.
+Random Forest and the tuned Gradient Boosting model give the best results, explaining about **85% of the variance in AQI** on unseen data. The single decision tree overfits strongly (train R² ≈ 1.00, test ≈ 0.72), and all models clearly beat the baselines.
 
 ## How to run
 
