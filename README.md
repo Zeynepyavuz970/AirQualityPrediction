@@ -59,7 +59,7 @@ Mostly with basic statistical methods and expert judgement. Data from monitoring
 2. **Cleaning**: outliers replaced with Q1 / Q3 using the IQR rule, `AQI_Bucket` dropped (it is derived from AQI), rows without AQI removed
 3. **Feature selection**: correlation heatmap; `Benzene`, `Xylene` and `O3` dropped because of their weak correlation with AQI
 4. **Visual analysis**: yearly and monthly AQI trends, most polluted cities, city-level PM2.5 / CO / AQI comparison
-5. **Preparation**: train / validation / test split, mean imputation, `StandardScaler`, one-hot encoding of `City`
+5. **Preparation**: 60 / 20 / 20 train / validation / test split, mean imputation and `StandardScaler` fitted on the training set only, one-hot encoding of `City`
 6. **Modelling**: Linear Regression, Ridge, Lasso, ElasticNet, SGDRegressor, SVR, Gradient Boosting (tuned with `RandomizedSearchCV`), Decision Tree and Random Forest, compared against mean and random baselines
 
 ## Key findings
@@ -69,6 +69,8 @@ Mostly with basic statistical methods and expert judgement. Data from monitoring
 - **PM2.5** is the strongest driver of AQI, followed by PM10, CO and NOx.
 
 ## Results (R²)
+
+> **Note:** These scores come from the earlier version of the notebook, where the validation split was taken from the full dataset, so the test set overlapped with the training data and test scores were optimistic. The split and the baseline R² calculation have since been fixed; re-running the notebook will update the scores (expect somewhat lower test values).
 
 | Model | Train | Validation | Test |
 |---|---|---|---|
@@ -83,7 +85,7 @@ Mostly with basic statistical methods and expert judgement. Data from monitoring
 | Decision Tree | 1.000 | 0.737 | 0.949 |
 | **Random Forest** | **0.980** | **0.857** | **0.956** |
 
-Random Forest gives the best overall performance. The decision tree overfits the training data (train R² ≈ 1.00, validation ≈ 0.74). Both baselines score at or below zero, so every model clearly learns real structure in the data.
+Random Forest gives the best overall performance. The decision tree overfits the training data (train R² ≈ 1.00, validation ≈ 0.74). A mean-value baseline scores R² ≈ 0 and a random baseline scores well below zero, so every model clearly learns real structure in the data.
 
 ## How to run
 
