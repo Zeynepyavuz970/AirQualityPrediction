@@ -89,14 +89,13 @@ Random Forest gives the best overall performance. The decision tree overfits the
 
 ## How to run
 
-1. Download `city_day.csv` from the [Kaggle dataset](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) and place it next to the notebook (or upload it to Colab).
-2. Install the dependencies and open the notebook:
+The notebook downloads `city_day.csv` automatically from Kaggle with [`kagglehub`](https://github.com/Kaggle/kagglehub), so no manual download is needed. It runs directly in Google Colab; locally you may need [Kaggle API credentials](https://www.kaggle.com/docs/api).
 
 ```bash
-pip install numpy pandas matplotlib seaborn plotly scikit-learn jupyter
+pip install numpy pandas matplotlib seaborn plotly scikit-learn kagglehub jupyter
 jupyter notebook India_Air_Quality_Prediction.ipynb
 ```
 
 ## Tech stack
 
-Python · pandas · NumPy · Matplotlib · Seaborn · Plotly · scikit-learn
+Python · pandas · NumPy · Matplotlib · Seaborn · Plotly · scikit-learn · kagglehub
