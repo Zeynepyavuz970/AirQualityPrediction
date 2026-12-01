@@ -1,60 +1,100 @@
-# AirQualityPrediction
+# Air Quality Prediction (India)
 
-Hava kalitesi, insan sağlığı ve çevre üzerinde büyük bir etkiye sahiptir. Hindistan'da hava kalitesini etkileyen başlıca faktörler şunlardır:
+Predicting the **Air Quality Index (AQI)** of Indian cities from daily pollutant measurements, comparing linear models, tree-based models and gradient boosting.
 
-### Hava Kalitesini Etkileyen Faktörler
+## Overview
 
-* **PM2.5 ve PM10**: Solunabilir partiküller
-* **NO, NO2, NOx**: Azot oksitler
-* **NH3**: Amonyak
-* **CO**: Karbon monoksit
-* **SO2**: Kükürt dioksit
-* **O3**: Ozon
-* **Benzene, Toluene, Xylene**: Uçucu organik bileşikler
+Air quality has a major impact on human health and the environment. The main pollutants that drive air quality in India are:
 
-Hava kalitesi tahmin modelimizin temel amacı, Hava Kalitesi İndeksini (AQI) doğru bir şekilde tahmin etmektir. AQI, hava kirliliği seviyesini ve bu seviyenin halk sağlığı üzerindeki etkilerini gösteren bir göstergedir.
+* **PM2.5 and PM10**: inhalable particulate matter
+* **NO, NO2, NOx**: nitrogen oxides
+* **NH3**: ammonia
+* **CO**: carbon monoxide
+* **SO2**: sulphur dioxide
+* **O3**: ozone
+* **Benzene, Toluene, Xylene**: volatile organic compounds
 
-Modelimiz, hava kalitesini etkileyen çeşitli kirleticilerin değerlerine göre gelecekteki AQI değerlerini tahmin etmektedir. Bu tahminler, karar vericilerin sağlık uyarıları yayınlamasına, çevresel politikalar oluşturmasına, trafik ve sanayi yönetimini optimize etmesine, genel halkın günlük aktivitelerini planlamasına yardımcı olur.
+The goal of the project is to predict AQI accurately from these pollutant values. AQI summarizes how polluted the air is and what that means for public health, so reliable predictions help decision makers issue health warnings, shape environmental policy, manage traffic and industry, and help people plan their daily activities.
 
-## Makine Öğrenimini Kullanarak Çözmeye Çalıştığınız İş Sorunu
+## Business problem
 
-Bu projede çözmeye çalıştığınız sorun, makine öğrenimi algoritmaları kullanarak hava kalitesi indeksini (AQI) etkileyen faktörleri analiz ederek gelecekteki AQI değerlerini tahmin etmektir. Bu tahminler, hava kalitesini izlemek ve iyileştirme stratejileri geliştirmek için kullanılabilir. Hedef, çeşitli kirletici parametrelerin (PM2.5, PM10, NO, NO2, NOx, NH3, CO, SO2, O3, Benzene, Toluene, Xylene) AQI üzerindeki etkilerini belirlemek ve bu parametrelerin gelecekteki değerlerine dayanarak AQI'yi öngörmektir.
+**What problem are we solving with machine learning?**
+We analyze the factors that drive AQI and use machine learning to predict AQI from pollutant measurements (PM2.5, PM10, NO, NO2, NOx, NH3, CO, SO2, O3, Benzene, Toluene, Xylene). The predictions can be used to monitor air quality and to design improvement strategies.
 
-## Neden Bu Sorunu Çözmekle İlgileniyoruz? Bunun İş Üzerinde Ne Gibi Bir Etkisi Olacak?
+**Why does it matter?**
+Accurate AQI prediction is important for public health, environmental sustainability and biodiversity. It allows authorities and the public to act on air pollution: issuing health alerts, introducing regulations, optimizing industrial and traffic management, and improving quality of life.
 
-Bu sorunu çözmek, halk sağlığı, çevresel sürdürülebilirlik ve biyoçeşitliliği koruma açısından büyük önem taşır. Hava kalitesinin doğru bir şekilde tahmin edilmesi, yetkililerin ve halkın hava kirliliği ile ilgili önlemler almasına olanak tanır. Örneğin: sağlık uyarıları ve tedbirler alınabilir, hava kirliliği ile ilgili düzenlemeler ve politikalar oluşturulabilir, sanayi ve trafik yönetimi optimize edilebilir ve topluma daha temiz bir çevre sunularak yaşam kalitesi artırılabilir.
+**How is it solved today without ML?**
+Mostly with basic statistical methods and expert judgement. Data from monitoring stations is analyzed to report daily or hourly AQI values, but these methods are limited when it comes to forecasting and to capturing complex relationships between pollutants.
 
-## Bu Sorun Şu Anda Herhangi Bir Makine Öğrenimi Aracı Olmadan Nasıl Çözülüyor?
+**Who would use the results?**
+- **Ministries of Environment and Health**: monitoring air quality, developing policy and regulation, protecting public health
+- **Environmental agencies**: monitoring and regulating air quality
+- **Public health authorities**: issuing health warnings and informing the public
+- **Municipalities**: traffic management and decisions on industrial activity
+- **Industry and businesses**: reducing emissions, staying compliant and adopting greener practices
+- **Academic and research institutions**: research on air quality and environmental impact
+- **The general public**: planning daily activities around air quality forecasts
 
-Bu sorun genellikle temel istatistiksel yöntemler ve uzman tahminleri kullanılarak çözülür. Hava kalitesi izleme istasyonları tarafından toplanan veriler analiz edilerek günlük veya saatlik AQI değerleri raporlanır. Ancak, bu yöntemler çoğu zaman gelecekteki değerleri tahmin etmede sınırlıdır ve karmaşık ilişkileri anlamada yetersiz kalabilir.
+## Data
 
-## Bu Modelin Sonuçlarını Kim Kullanacak ve Diğer İş Süreçlerine Nasıl Uyum Sağlayacak?
+[Air Quality Data in India (2015–2020)](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) on Kaggle, file `city_day.csv`: **29,531 daily measurements** from 26 Indian cities between 01-01-2015 and 01-07-2020. The data contains historical AQI values, which are used as the training target.
 
-- **Çevre ve Sağlık Bakanlıkları**: Hava kalitesi verilerini izleyip analiz ederek politika geliştirme ve halk sağlığını koruma amacıyla kullanacaklar. Bu, düzenlemeler ve mevzuatlar oluşturmak için gerekli olacaktır.
-- **Çevre Ajansları**: Hava kalitesini izleyip düzenlemeler yapabilir.
-- **Halk Sağlığı Yetkilileri**: Sağlık uyarıları yayınlayabilir ve halkı bilgilendirebilir.
-- **Belediyeler**: Trafik yönetimi ve endüstriyel faaliyetler için kararlar alabilir.
-- **Sanayi ve İşletmeler**: Hava kalitesini etkileyen faaliyetleri olan sanayi ve işletmeler, emisyonlarını azaltmak ve yasal düzenlemelere uyum sağlamak için bu modelin sonuçlarını kullanacaklar. Ayrıca, çevre dostu uygulamaları benimseyerek itibarlarını artırabilirler.
-- **Akademik ve Araştırma Kuruluşları**: Hava kalitesi ve çevresel etki üzerine çalışmalar yürüten akademik ve araştırma kuruluşları, bu verileri araştırmalarında kullanacaklar. Bu, yeni teknolojilerin ve stratejilerin geliştirilmesine katkı sağlayabilir.
-- **Genel Halk**: Günlük aktivitelerini planlamak için hava kalitesi tahminlerinden yararlanabilir.
+| Column | Description |
+|---|---|
+| `City` | City where the measurement was taken |
+| `Date` | Measurement date |
+| `PM2.5` … `Xylene` | Measured pollutant values |
+| `AQI` | Air Quality Index (**target**) |
+| `AQI_Bucket` | AQI category (Good, Satisfactory, Moderate, Poor, Very Poor, Severe) |
 
-## Ne Kadar Geçmiş Veriye Sahibiz ve Bunlar Nasıl Toplandı?
+**Known data issues**
+- **Missing values** in many columns, including the target (`AQI`)
+- **Data types**: `Date` is loaded as `object` and converted to `datetime`
+- **Seasonality**: values vary strongly with the season
 
-01-01-2015 ve 01-07-2020 tarihleri arasındaki ölçümleri içeriyor. Veriler günlük olarak ölçüm yapılmış ve tutulmuştur. Veri kaynağı Kaggle veri kümeleri içinden şudur: [Kaggle Dataset](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india)
+## Approach
 
-## Geçmiş Veriler Hangi Özellikleri İçerir? Tahmin Etmeye Çalıştığımız Şeyin Tarihsel Değerlerini İçeriyor Mu?
+1. **Exploratory analysis**: missing value table, distributions, box plots for outliers
+2. **Cleaning**: outliers replaced with Q1 / Q3 using the IQR rule, `AQI_Bucket` dropped (it is derived from AQI), rows without AQI removed
+3. **Feature selection**: correlation heatmap; `Benzene`, `Xylene` and `O3` dropped because of their weak correlation with AQI
+4. **Visual analysis**: yearly and monthly AQI trends, most polluted cities, city-level PM2.5 / CO / AQI comparison
+5. **Preparation**: train / validation / test split, mean imputation, `StandardScaler`, one-hot encoding of `City`
+6. **Modelling**: Linear Regression, Ridge, Lasso, ElasticNet, SGDRegressor, SVR, Gradient Boosting (tuned with `RandomizedSearchCV`), Decision Tree and Random Forest, compared against mean and random baselines
 
-Evet, bu veriler AQI'nin tarihsel değerlerini içerir ve bu değerler modelin eğitilmesi ve tahmin yapması için kullanılır.
+## Key findings
 
-Geçmiş veriler, aşağıdaki özellikleri içerir:
-- **City (Şehir)**: Ölçüm yapılan şehir adı.
-- **Date (Tarih)**: Ölçüm tarihi.
-- **PM2.5, PM10, NO, NO2, NOx, NH3, CO, SO2, O3, Benzene, Toluene, Xylene**: Kirletici parametrelerin ölçülen değerleri.
-- **AQI**: Hedef değişken olan hava kalitesi indeksi.
-- **AQI Bucket**: AQI değerine göre belirli aralıklarla sınıflandırılmış olan değerler.
+- **Seasonality:** AQI peaks in **December–January** (winter heating and higher fuel use) and is lowest in **June–July** (the monsoon disperses and cleans the air).
+- **Delhi** has the highest pollution for almost every pollutant.
+- **PM2.5** is the strongest driver of AQI, followed by PM10, CO and NOx.
 
-## Verilerle İlgili Bilinen Bazı Sorunlar Nelerdir? (Veri Giriş Hataları, Eksik Veriler, Birim Farklılıkları vb.)
+## Results (R²)
 
-- **Eksik Veriler**: Hedef sütun da dahil olmak üzere birden fazla sütunda boş veriler mevcuttur.
-- **Birim Farklılıkları**: Date sütunu başlangıçta veri tipi `object` olarak geldi, o sütunun veri tipini `Datetime` olarak dönüştürülmüştür.
-- **Mevsimsel Değişiklikler**: Mevsimsel etkiler, veriler üzerinde değişkenlik yaratabilir.
+| Model | Train | Validation | Test |
+|---|---|---|---|
+| Linear Regression | 0.709 | 0.703 | 0.706 |
+| Ridge | 0.709 | 0.703 | 0.706 |
+| SGDRegressor | 0.709 | 0.703 | 0.706 |
+| ElasticNet | 0.642 | 0.638 | 0.640 |
+| Lasso | 0.687 | 0.681 | 0.686 |
+| SVR (linear) | 0.685 | 0.683 | 0.685 |
+| Gradient Boosting | 0.838 | 0.829 | 0.840 |
+| Gradient Boosting (tuned) | 0.931 | 0.857 | 0.918 |
+| Decision Tree | 1.000 | 0.737 | 0.949 |
+| **Random Forest** | **0.980** | **0.857** | **0.956** |
+
+Random Forest gives the best overall performance. The decision tree overfits the training data (train R² ≈ 1.00, validation ≈ 0.74). Both baselines score at or below zero, so every model clearly learns real structure in the data.
+
+## How to run
+
+1. Download `city_day.csv` from the [Kaggle dataset](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) and place it next to the notebook (or upload it to Colab).
+2. Install the dependencies and open the notebook:
+
+```bash
+pip install numpy pandas matplotlib seaborn plotly scikit-learn jupyter
+jupyter notebook India_Air_Quality_Prediction.ipynb
+```
+
+## Tech stack
+
+Python · pandas · NumPy · Matplotlib · Seaborn · Plotly · scikit-learn
